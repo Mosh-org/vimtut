@@ -120,3 +120,30 @@ Lessons are ordered via linked list - each lesson's `next_lesson` points to the 
 - `file_saved`: Checks if the file was saved (for exit lesson)
 - `exact_match`: File content must exactly match `target_content`
 - `contains`: File must contain `target_content` substring
+
+## Development & Testing
+
+Requires Python 3.10+ (verified on 3.12) and the standard library only.
+
+```bash
+pip install -e .                    # optional; installs metadata only
+pip install -e ".[test]"            # optional; adds pytest
+python3 tests/run_all_tests.py      # unittest runner (37 tests)
+python3 -m pytest tests             # pytest also runs the unittest suite
+python3 vimtut.py --help
+```
+
+### Test baseline notes
+
+Before the Python 3.12 verification pass, 3 of 31 tests failed. None were
+environmental (the tests do not invoke `vim`); all were stale tests that no
+longer matched the lesson JSON, so the tests were fixed and application code
+was left unchanged:
+
+- `test_split_windows` validation: expected `VimMaster$^&@`, the lesson's
+  target is `VimMaster123`.
+- Two `test_marks` tests: looked for `DELETE_THIS` markers, the lesson uses `FIXME`.
+
+`tests/internal/test_lesson_files.py` was added to confirm all 32 lesson files
+load and chain via `next_lesson`. Running with `python3 -W error` produces no
+deprecation warnings.
