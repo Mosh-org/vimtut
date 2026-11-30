@@ -120,3 +120,10 @@ Lessons are ordered via linked list - each lesson's `next_lesson` points to the 
 - `file_saved`: Checks if the file was saved (for exit lesson)
 - `exact_match`: File content must exactly match `target_content`
 - `contains`: File must contain `target_content` substring
+
+## Python 3.12 verification notes
+
+- `python3 -W error vimtut.py --help` and the full test suite run cleanly on Python 3.12; no Python 2 idioms or deprecation warnings were found, so `vimtut.py` is unchanged.
+- The baseline had 3 failing tests (`test_split_windows` validation, two in `test_marks`). None were caused by a missing `vim`: the tests were stale relative to the lesson JSON (`marks` uses `FIXME` markers rather than `DELETE_THIS`; `split_windows` expects `VimMaster123`). The tests were updated to match the lessons.
+- `tests/internal/test_lesson_chain.py` confirms all 32 lessons load and chain via `next_lesson`.
+- Install: `pip install -e .` (optional; `.[test]` adds pytest). Run tests with `python3 tests/run_all_tests.py` or `pytest`.
