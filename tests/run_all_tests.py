@@ -23,6 +23,7 @@ from tests.internal import test_cleanup
 from tests.internal import test_multiple_files
 from tests.internal import test_split_windows
 from tests.internal import test_marks
+from tests.internal import test_lesson_chain
 
 
 def create_test_suite():
@@ -37,6 +38,7 @@ def create_test_suite():
     suite.addTests(loader.loadTestsFromModule(test_multiple_files))
     suite.addTests(loader.loadTestsFromModule(test_split_windows))
     suite.addTests(loader.loadTestsFromModule(test_marks))
+    suite.addTests(loader.loadTestsFromModule(test_lesson_chain))
 
     return suite
 
