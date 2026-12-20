@@ -21,7 +21,7 @@ chmod +x vimtut.py
 
 ## Learning Path
 
-### Phase 1: Basic Lessons (1-20)
+### Phase 1: Basic Lessons (1-25)
 Start here! Learn Vim fundamentals:
 - Navigation, editing, visual mode
 - Copy/paste, undo/redo
@@ -29,7 +29,7 @@ Start here! Learn Vim fundamentals:
 
 **Time:** ~2-3 hours to complete all basics
 
-### Phase 2: Advanced Lessons (21-27)
+### Phase 2: Advanced Lessons (26-32)
 Unlock after completing basics:
 - Macros, marks, registers
 - Multiple files, split windows
@@ -64,20 +64,15 @@ Unlock after completing basics:
 ./vimtut.py --progress 10
 
 # Complete all basics (unlock advanced)
-./vimtut.py --progress 20
+./vimtut.py --progress 25
 
 # Complete everything
-./vimtut.py --progress 27
+./vimtut.py --progress 32
 ```
 
 ### Reset Progress
 ```bash
 ./vimtut.py --reset
-```
-
-### Preview Celebrations
-```bash
-python3 test_celebration.py
 ```
 
 ## Tips for Success
@@ -119,8 +114,7 @@ Your progress is saved automatically in `progress.json`:
 
 - Read lesson instructions carefully (Ctrl+j)
 - Review README.md for detailed docs
-- Check ADVANCED_LESSONS.md for advanced topics
-- Look at DEBUG_FLAGS.md for testing options
+- Run `./vimtut.py --help` for testing options
 
 ## Your First Session
 
@@ -131,7 +125,7 @@ Your progress is saved automatically in `progress.json`:
 5. See success screen!
 6. Continue to lesson 2...
 
-Complete all 20 basics to unlock advanced lessons!
+Complete all 25 basics to unlock advanced lessons!
 
 ## Motivation
 
@@ -139,9 +133,9 @@ Track your journey:
 - **0-5 lessons:** Beginner
 - **6-10 lessons:** Getting comfortable
 - **11-15 lessons:** Intermediate
-- **16-20 lessons:** Basic mastery → Advanced unlocked! 🎓
-- **21-25 lessons:** Power user
-- **26-27 lessons:** Almost there...
-- **27/27 lessons:** VIM MASTER! 🎉⚡
+- **16-25 lessons:** Basic mastery → Advanced unlocked! 🎓
+- **26-30 lessons:** Power user
+- **31 lessons:** Almost there...
+- **32/32 lessons:** VIM MASTER! 🎉⚡
 
 Good luck on your journey to Vim mastery!
