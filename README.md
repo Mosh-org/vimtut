@@ -44,27 +44,24 @@ vimtut/
 
 - Python 3.6+
 - Vim (must be installed and in PATH)
+- A terminal that supports curses (a real TTY; the TUI will not run in a plain pipe)
 
 ## Testing
 
-Run the test suites to verify validation logic:
+Run the full suite with the test runner:
 
 ```bash
-python3 test_validation.py   # Test validation logic
-python3 test_lessons.py       # Test lesson content
+python3 -m tests.run_all_tests
+```
+
+Or run individual suites:
+
+```bash
+python3 tests/internal/test_validation.py   # Test validation logic
+python3 tests/internal/test_lessons.py      # Test lesson content
 ```
 
 All tests should pass before using the application.
-
-## Debugging
-
-If a lesson validation seems incorrect, use the debug tool:
-
-```bash
-python3 debug_validation.py
-```
-
-This shows byte-by-byte comparison of expected vs actual content.
 
 ## Usage
 
@@ -79,6 +76,19 @@ Or:
 ```bash
 python3 vimtut.py
 ```
+
+### Command-line flags
+
+- `--progress N`: fake completion of the first N lessons (useful for testing, e.g. `./vimtut.py --progress 25` unlocks the advanced lessons)
+- `--reset`: reset all saved progress and start fresh
+- `--help`: show usage and examples
+
+```bash
+./vimtut.py --progress 5
+./vimtut.py --reset
+```
+
+See [QUICK_START.md](QUICK_START.md) for a short walkthrough of installation, the learning path, and common issues.
 
 ## Controls
 
