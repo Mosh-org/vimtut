@@ -6,6 +6,8 @@ An interactive TUI application that teaches Vim through hands-on lessons.
 - 25 Basic Lessons (fundamentals)
 - 7 Advanced Lessons (power-user features) - unlocked after basics!
 
+The companion Flask sample app exposes a `GET /health` endpoint that returns `{"status": "ok"}` for liveness checks.
+
 ## Architecture
 
 Vimtut follows a "wrapper loop" pattern:
